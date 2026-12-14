@@ -13,6 +13,7 @@ use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
+use Illuminate\Auth\Access\Response;
 use Illuminate\Database\Eloquent\Model;
 use JeffersonGoncalves\CcpaAuditLog\Models\AuditLog;
 use JeffersonGoncalves\Filament\CcpaAuditLog\CcpaAuditLogPlugin;
@@ -132,9 +133,9 @@ class AuditLogResource extends Resource
         ];
     }
 
-    public static function canCreate(): bool
+    public static function getCreateAuthorizationResponse(): Response
     {
-        return false;
+        return Response::deny();
     }
 
     public static function label(string $key): string
